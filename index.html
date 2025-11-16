@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sorry For You</title><style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #000;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .active { display: flex; }
+
+    .btn {
+        padding: 14px 32px;
+        background: rgba(0,0,0,0.55);
+        border: none;
+        color: #fff;
+        font-size: 1.25rem;
+        border-radius: 28px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+        backdrop-filter: blur(10px);
+    }
+    .btn:hover { background: rgba(0,0,0,0.75); }
+    .btn:hover { background: #ff174d; }
+
+    .textbox {
+        width: 90%;
+        max-width: 700px;
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 20px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+        text-align: left;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+    .final-text {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+</style>
+
+</head>
+<body><audio id="music1" src="lagu1.mp3"></audio> <audio id="music2" src="lagu2.mp3"></audio>
+
+<!-- PAGE 1 --><div id="page1" class="page active" style="background: #000;">
+    <h1>Sorry For You!</h1>
+    <button class="btn" onclick="toPage2()">Open</button>
+</div><!-- PAGE 2 --><div id="page2" class="page" style="background-image: url('halaman2.jpg');">
+    <div class="textbox" id="poemBox">
+Ada hari ketika kabut turun terlalu cepat,
+bukan di bukit atau jalan lengang,
+tapi di dadaku sendiri—
+tempat di mana langkahku tiba-tiba ragu
+dan suara dunia terdengar seperti bisikan yang lupa arah pulang.Tenang yang dulu kau titipkan tak hilang, sebenarnya. Aku hanya gagal merawatnya, membiarkannya tercecer seperti kertas catatan yang basah oleh hujan sore.
+
+Di antara jeda yang mestinya ramah bagi kita berdua, aku mengucap sesuatu
+
+yang bahkan kini malu kuingat. Bukan kalimat besar, hanya nada kecil
+
+yang entah bagaimana berubah jadi duri. Kau menunduk— bukan karena kalah, tapi karena mencoba menyelamatkan yang tersisa dari hatimu sendiri.
+
+Diamu setelah itu bukan dinding, melainkan taman yang tak berani kuketuk. Aku melihatmu dari jauh— dari jarak yang dibuat oleh kesalahanku, dari ruang yang pernah menjadi tempat kau menyimpan tawa paling ringan.
+
+Tangismu… aku tak mendengarnya, tapi aku melihat pipimu lembap dan tahu itu bukan hujan sore. Ada rasa bersalah yang tumbuh seperti benih yang tak sengaja kutanam di tanah yang mestinya kita rawat bersama.
+
+Dan yang paling menyakitkan— kau tetap cantik dalam sedihmu. Tak dramatis, tak seperti kisah film, hanya manusia yang menahan luka dengan cara sederhana: menghela napas perlahan, menatap lantai, lalu tersenyum kecil seolah ingin bilang bahwa semuanya masih baik-baik saja.
+
+Aku pernah pergi, bodohnya tanpa pamit. Kupikir waktu bisa merapikan semuanya, padahal ia hanya menumpuk jarak seperti buku-buku yang tidak pernah kukembalikan ke raknya.
+
+Kesalahan yang sama muncul lagi, dan kau—entah bagaimana— masih memberiku tempat di dekatmu. Aku tak mengerti bagaimana hatimu bekerja, tapi aku tahu aku harus belajar agar tak lagi merusak apa yang kau sisakan.
+
+Kini, ketika kau diam, aku belajar membaca bentuk alis, cara kau menarik napas, dan getar kecil di tanganmu— tanda bahwa ada hal yang ingin kau katakan namun memilih tak diucapkan.
+
+Matamu… bukan tentang cahaya, bukan tentang metafora yang sering kubaca di buku, tapi tentang bagaimana mereka menatapmu— pelan, jujur, dan masih memberi ruang meski aku sering terjatuh oleh kesalahan sendiri.
+
+Hari ini aku datang tanpa kalimat indah, tanpa upaya menyembunyikan penyesalan. Aku hanya ingin membetulkan langkah, satu per satu, agar tak lagi mengenai kaki atau hatimu.
+
+Dan di akhir semua ini, aku hanya ingin berkata: maaf yang tak lagi berupa kata, melainkan langkah baru yang kutata satu per satu agar tak lagi menggores bahagiamu. Sebab kehadiranmu, adalah puisi yang bahkan waktu pun tak sanggup menghapusnya. </div> <button class="btn" onclick="toPage3()">Next</button>
+
+</div><!-- PAGE 3 --><div id="page3" class="page" style="background-image: url('halaman2.jpg');">
+    <h2>do you want to be my girlfriend?</h2>
+    <button class="btn" onclick="jawabYes()">Yes</button>
+    <button class="btn" onclick="jawabNo()">No</button>
+</div><!-- PAGE 4 --><div id="page4" class="page" style="background-image: url('halaman2.jpg');">
+    <div class="final-text">Screenshot and send this to me❤
+    </div>
+</div><!-- PAGE 5 (NO RESPONSE) --><div id="page5" class="page" style="background: #000;">
+    <div class="final-text">Alright, it's up to you!!</div>
+</div><script>
+// ---------------- FIRELIES ----------------
+function generateFireflies(targetId, count=25){
+    const area = document.getElementById(targetId);
+    if(!area) return;
+    for(let i=0; i<count; i++){
+        let f = document.createElement("div");
+        f.className = "firefly";
+        f.style.left = Math.random()*100 + "%";
+        f.style.top = Math.random()*100 + "%";
+        f.style.animationDelay = (Math.random()*5)+"s";
+        area.appendChild(f);
+    }
+}
+
+generateFireflies("fireflies2", 30);
+generateFireflies("fireflies3", 30);
+generateFireflies("fireflies4", 30);
+
+// --------------- PAGE SWITCH ----------------
+function goToPage(pageId){
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    const target = document.getElementById(pageId);
+    if(target) target.classList.add("active");
+}
+
+// ---------------- MUSIC ----------------
+function playLagu1(){ const l=document.getElementById("music1"); l.currentTime=0; l.play().catch(()=>{});} 
+function stopLagu1(){ const l=document.getElementById("music1"); l.pause(); }
+function playLagu2(){ const l=document.getElementById("music2"); l.currentTime=0; l.play().catch(()=>{});} 
+function stopLagu2(){ const l=document.getElementById("music2"); l.pause(); }
+
+// ------------ BUTTON HANDLERS ---------------
+function toPage2(){ goToPage("page2"); stopLagu2(); playLagu1(); }
+function toPage3(){ stopLagu1(); goToPage("page3"); playLagu2(); }
+function jawabNo(){ stopLagu2(); goToPage("page5"); }
+function jawabYes(){ goToPage("page4"); }
+</script></body>
+</html>
